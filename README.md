@@ -22,7 +22,7 @@ mvn test
 
 ## Usage
 
-Put a receipt photo in `data/receipts/` as `receipt_01.jpg`, then run `Main` with the receipt ID and date:
+Run `Main` from IntelliJ with the receipt ID and date as program arguments, for example `receipt_01 2017-07-03`.
 
 ```bash
 java -cp target/classes com.igli.inflationtracker.Main receipt_01 2017-07-03
