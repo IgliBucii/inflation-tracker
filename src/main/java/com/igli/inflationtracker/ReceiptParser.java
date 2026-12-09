@@ -12,7 +12,7 @@ public class ReceiptParser {
     // A quantity line looks like: "20 1x 82.5 99" (VAT rate, quantity, amounts)
     // The last number on the line is the item total.
     private static final Pattern QUANTITY_LINE = Pattern.compile(
-            "^\\s*\\d{1,2}\\s+\\d+\\s*[xX]\\b.*?(\\d+(?:[.,]\\d+)?)\\s*$");
+            "^\\s*\\d{1,2}\\s+[1iIl]\\s*[xXkK]\\b.*?(\\d+(?:[.,]\\d+)?)\\s*$");
 
     public List<LineItem> parse(String text) {
         List<LineItem> items = new ArrayList<>();
@@ -30,7 +30,7 @@ public class ReceiptParser {
                 items.add(new LineItem(pendingName, price));
                 pendingName = null;
             } else {
-                pendingName = line;
+                pendingName = line.replaceAll("[\\s,]+$", "");
             }
         }
         return items;
